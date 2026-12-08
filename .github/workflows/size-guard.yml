@@ -1,0 +1,27 @@
+name: Repository Size Guard
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  size-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for forbidden tracked directories and large files
+        run: |
+          if git ls-files | grep -E "^(node_modules/|dist/|.*\.tsbuildinfo$)"; then
+            echo "Error: node_modules, dist, or tsbuildinfo must not be tracked."
+            exit 1
+          fi
+          while IFS= read -r file; do
+            if [ "$file" = "public/og-image.png" ]; then
+              continue
+            fi
+            size=$(wc -c < "$file")
+            if [ "$size" -gt 512000 ]; then
+              echo "Error: Tracked file $file exceeds 500 KB ($size bytes)."
+              exit 1
+            fi
+          done < <(git ls-files)

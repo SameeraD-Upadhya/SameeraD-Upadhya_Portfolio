@@ -8,14 +8,17 @@ export const PROFILE = {
     degree: 'B.E. in Computer Science & Engineering',
     institution: 'Maharaja Institute of Technology, Mysore',
     period: '2024 – Present',
+    cgpa: '8.03',
   },
+  availability: 'Open to internships and collaborations',
   tagline: 'Building ideas into intelligent, real-world experiences.',
-  heroHeadline: 'Building real-world software. Exploring intelligent systems.',
+  heroHeadline:
+    'Architecting full-stack systems, applied AI, and cybersecurity—built on resilient databases and clean system design.',
   heroDescription:
-    'Computer Science & Engineering undergraduate passionate about engineering interactive applications, intelligent systems, and meaningful software experiences.',
+    'Building real-world applications, exploring intelligent systems, and turning ideas into meaningful technology.',
   aboutSummary: [
-    'I am a Computer Science & Engineering undergraduate at Maharaja Institute of Technology, Mysore, focused on turning ideas into practical, well-engineered software.',
-    'My work spans full-stack web applications, database-driven civic platforms, transactional backend systems, and applied AI tools. I learn best by building—shipping real projects, collaborating in 24-hour hackathons, and exploring how systems behave under real-world constraints.',
+    'B.E. Computer Science & Engineering undergraduate at Maharaja Institute of Technology, Mysore (CGPA 8.03), focused on building practical, well-engineered software.',
+    'From stateless AI scam analysis (VajrAstra Kernel) and 65-ward civic analytics (Eco-Watch) to transactional PostgreSQL engines (Inv-Sync) and 24-hour national hackathons, I learn by shipping real systems.',
   ],
   enjoyBuilding: [
     {
@@ -35,9 +38,11 @@ export const PROFILE = {
       description: 'Accessible, fast, and thoughtfully structured products built for real people.',
     },
   ],
-  // Centralized profile image configuration
+  // Centralized profile image configuration (optimized AVIF/WebP variants)
   profileImage: {
-    src: '/profile.png',
+    src: '/images/profile-800.webp',
+    avifSrc: '/images/profile-800.avif',
+    srcSet: '/images/profile-480.webp 480w, /images/profile-800.webp 800w, /images/profile-1200.webp 1200w',
     alt: 'Portrait of Sameera D. Upadhya',
     fallbackInitials: 'SD',
   },
@@ -47,8 +52,8 @@ export const PROFILE = {
     linkedin: 'https://www.linkedin.com/in/sameera-d-upadhya-806886343/',
   },
   resume: {
-    // Configurable historical resume target (set to null if not hosted)
-    url: null as string | null,
-    label: 'Historical Resume (6–7 months old)',
+    url: '/Sameera_D_Upadhya_Resume.pdf',
+    label: 'Download Résumé',
+    lastUpdated: 'December 2026',
   },
 };

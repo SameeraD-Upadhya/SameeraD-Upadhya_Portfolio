@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-08T05:32:06.341Z",
+  "profile": {
+    "login": "SameeraD-Upadhya",
+    "name": "SD UPADHYA",
+    "bio": "Building real-world applications, exploring intelligent systems, and turning ideas into meaningful technology.",
+    "public_repos": 9,
+    "followers": 10,
+    "following": 14,
+    "html_url": "https://github.com/SameeraD-Upadhya"
+  },
+  "repos": [
+    {
+      "name": "SameeraD-Upadhya_Portfolio",
+      "description": "My portfolio website repo",
+      "language": "TypeScript",
+      "html_url": "https://github.com/SameeraD-Upadhya/SameeraD-Upadhya_Portfolio",
+      "homepage": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-08T05:19:40Z"
+    },
+    {
+      "name": "VajrAstra-Kernel",
+      "description": "VajrAstra-Kernel = Vajra (वज्र, the thunderbolt) + Astra (अस्त्र, weapon) + Kernel (the core engine). A thunderbolt-grade core that shatters scams before they land. Tagline: Strike the scam before it strikes you.",
+      "language": "TypeScript",
+      "html_url": "https://github.com/SameeraD-Upadhya/VajrAstra-Kernel",
+      "homepage": "https://vajrastra-kernel.vercel.app",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-06T09:10:04Z"
+    },
+    {
+      "name": "Eco-Watch",
+      "description": "A full-stack, 100% database-driven citizen environmental reporting and community monitoring platform built with React, FastAPI, and MongoDB to track complaints, log authority responses, and analyze recurring environmental hotspots.",
+      "language": "JavaScript",
+      "html_url": "https://github.com/SameeraD-Upadhya/Eco-Watch",
+      "homepage": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T05:42:38Z"
+    },
+    {
+      "name": "Inv-Sync",
+      "description": "A fault-tolerant inventory-to-search synchronization engine that ensures real-time stock and price consistency across product variants using transactional outbox patterns, event-driven processing, idempotent workers, and concurrency-safe updates.",
+      "language": "TypeScript",
+      "html_url": "https://github.com/SameeraD-Upadhya/Inv-Sync",
+      "homepage": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T05:42:25Z"
+    },
+    {
+      "name": "TRACEE_Vvce_Hackathon",
+      "description": null,
+      "language": "Python",
+      "html_url": "https://github.com/SameeraD-Upadhya/TRACEE_Vvce_Hackathon",
+      "homepage": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-10-31T02:28:08Z"
+    },
+    {
+      "name": "ChessGame",
+      "description": null,
+      "language": "TypeScript",
+      "html_url": "https://github.com/SameeraD-Upadhya/ChessGame",
+      "homepage": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-10-04T16:04:49Z"
+    },
+    {
+      "name": "Precision-Agriculture---Smart-Drip-Irrigation-Simulation",
+      "description": null,
+      "language": "JavaScript",
+      "html_url": "https://github.com/SameeraD-Upadhya/Precision-Agriculture---Smart-Drip-Irrigation-Simulation",
+      "homepage": null,
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "updated_at": "2026-10-04T16:04:47Z"
+    },
+    {
+      "name": "Bhai.ai",
+      "description": null,
+      "language": null,
+      "html_url": "https://github.com/SameeraD-Upadhya/Bhai.ai",
+      "homepage": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-05-04T14:01:29Z"
+    }
+  ],
+  "languages": [
+    {
+      "language": "Python",
+      "bytes": 1384299,
+      "percentage": 57
+    },
+    {
+      "language": "JavaScript",
+      "bytes": 551443,
+      "percentage": 23
+    },
+    {
+      "language": "TypeScript",
+      "bytes": 345555,
+      "percentage": 14
+    },
+    {
+      "language": "HTML",
+      "bytes": 80632,
+      "percentage": 3
+    },
+    {
+      "language": "CSS",
+      "bytes": 55422,
+      "percentage": 2
+    },
+    {
+      "language": "Shell",
+      "bytes": 3954,
+      "percentage": 0
+    }
+  ]
+}

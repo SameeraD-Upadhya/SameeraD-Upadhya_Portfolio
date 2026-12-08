@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import snapshotData from '../data/github-snapshot.generated.json';
 
 export interface GithubRepoSummary {
   name: string;
@@ -23,7 +24,7 @@ export interface GithubProfileSummary {
 
 export interface LanguageStat {
   language: string;
-  count: number;
+  bytes?: number;
   percentage: number;
 }
 
@@ -38,170 +39,64 @@ export interface GithubActivityState {
   refresh: () => void;
 }
 
-const FALLBACK_PROFILE: GithubProfileSummary = {
-  login: 'SameeraD-Upadhya',
-  name: 'SD UPADHYA',
-  bio: 'Building real-world applications, exploring intelligent systems, and turning ideas into meaningful technology.',
-  public_repos: 9,
-  followers: 10,
-  following: 14,
-  html_url: 'https://github.com/SameeraD-Upadhya',
-};
-
-const FALLBACK_REPOS: GithubRepoSummary[] = [
-  {
-    name: 'VajrAstra-Kernel',
-    description:
-      'Stateless, zero-SSRF AI scam analyzer built for Indian digital payments and messaging threats.',
-    language: 'TypeScript',
-    html_url: 'https://github.com/SameeraD-Upadhya/VajrAstra-Kernel',
-    homepage: 'https://vajrastra-kernel.vercel.app',
-    stargazers_count: 0,
-    forks_count: 0,
-    updated_at: '2026-11-20T00:00:00Z',
-  },
-  {
-    name: 'Eco-Watch',
-    description:
-      'Full-stack, database-driven citizen environmental reporting and community monitoring platform.',
-    language: 'JavaScript',
-    html_url: 'https://github.com/SameeraD-Upadhya/Eco-Watch',
-    homepage: null,
-    stargazers_count: 0,
-    forks_count: 0,
-    updated_at: '2026-10-15T00:00:00Z',
-  },
-  {
-    name: 'Inv-Sync',
-    description:
-      'Fault-tolerant inventory-to-search synchronization engine with transactional outbox and concurrency-safe updates.',
-    language: 'TypeScript',
-    html_url: 'https://github.com/SameeraD-Upadhya/Inv-Sync',
-    homepage: null,
-    stargazers_count: 0,
-    forks_count: 0,
-    updated_at: '2026-09-28T00:00:00Z',
-  },
-  {
-    name: 'Precision-Agriculture---Smart-Drip-Irrigation-Simulation',
-    description:
-      'Interactive hydraulic network design and smart drip irrigation simulation platform.',
-    language: 'JavaScript',
-    html_url:
-      'https://github.com/SameeraD-Upadhya/Precision-Agriculture---Smart-Drip-Irrigation-Simulation',
-    homepage: null,
-    stargazers_count: 1,
-    forks_count: 0,
-    updated_at: '2026-08-12T00:00:00Z',
-  },
-];
-
-const CACHE_KEY = 'gh_activity_cache_v1';
-const CACHE_TTL_MS = 1000 * 60 * 10; // 10 minutes
-
-function computeLanguages(repos: GithubRepoSummary[]): LanguageStat[] {
-  const counts: Record<string, number> = {};
-  let total = 0;
-  repos.forEach((r) => {
-    if (r.language) {
-      counts[r.language] = (counts[r.language] || 0) + 1;
-      total += 1;
-    }
-  });
-  if (total === 0) return [];
-  return Object.entries(counts)
-    .map(([language, count]) => ({
-      language,
-      count,
-      percentage: Math.round((count / total) * 100),
-    }))
-    .sort((a, b) => b.count - a.count);
+function formatSyncDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  } catch {
+    return iso;
+  }
 }
 
 export function useGithubActivity(): GithubActivityState {
-  const [profile, setProfile] = useState<GithubProfileSummary>(FALLBACK_PROFILE);
-  const [repos, setRepos] = useState<GithubRepoSummary[]>(FALLBACK_REPOS);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [isFallback, setIsFallback] = useState(false);
-  const [lastUpdated, setLastUpdated] = useState<string | null>(null);
+  const [profile, setProfile] = useState<GithubProfileSummary>(snapshotData.profile);
+  const [repos, setRepos] = useState<GithubRepoSummary[]>(snapshotData.repos);
+  const [languages] = useState<LanguageStat[]>(snapshotData.languages);
+  const [loading, setLoading] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState<string | null>(
+    formatSyncDate(snapshotData.generatedAt)
+  );
 
-  const fetchData = useCallback(async (bypassCache = false) => {
+  const revalidate = useCallback(async (signal?: AbortSignal) => {
     setLoading(true);
-    setError(null);
-
-    if (!bypassCache) {
-      try {
-        const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          if (Date.now() - cached.timestamp < CACHE_TTL_MS) {
-            setProfile(cached.profile);
-            setRepos(cached.repos);
-            setIsFallback(false);
-            setLastUpdated(new Date(cached.timestamp).toLocaleTimeString());
-            setLoading(false);
-            return;
-          }
-        }
-      } catch {
-        // Ignore storage errors
-      }
-    }
-
     try {
-      const [userRes, reposRes] = await Promise.all([
-        fetch('https://api.github.com/users/SameeraD-Upadhya'),
-        fetch('https://api.github.com/users/SameeraD-Upadhya/repos?per_page=100&sort=updated'),
-      ]);
+      const res = await fetch('/api/github', { signal });
+      if (!res.ok) return;
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) return;
 
-      if (!userRes.ok || !reposRes.ok) {
-        throw new Error(
-          userRes.status === 403 || reposRes.status === 403
-            ? 'GitHub API rate limit reached. Showing verified snapshot.'
-            : 'Unable to reach GitHub API. Showing verified snapshot.'
-        );
+      const data = await res.json();
+      if (data?.profile && Array.isArray(data?.repos)) {
+        setProfile(data.profile);
+        setRepos(data.repos);
+        if (data.generatedAt) {
+          setLastUpdated(formatSyncDate(data.generatedAt));
+        }
       }
-
-      const userData = (await userRes.json()) as GithubProfileSummary;
-      const reposData = (await reposRes.json()) as GithubRepoSummary[];
-
-      setProfile(userData);
-      setRepos(reposData);
-      setIsFallback(false);
-      const now = Date.now();
-      setLastUpdated(new Date(now).toLocaleTimeString());
-
-      try {
-        sessionStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ timestamp: now, profile: userData, repos: reposData })
-        );
-      } catch {
-        // Ignore storage errors
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'GitHub fetch failed');
-      setProfile(FALLBACK_PROFILE);
-      setRepos(FALLBACK_REPOS);
-      setIsFallback(true);
+    } catch {
+      // Silent fallback to build-time snapshot
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchData(false);
-  }, [fetchData]);
+    const controller = new AbortController();
+    revalidate(controller.signal);
+    return () => controller.abort();
+  }, [revalidate]);
 
   return {
     profile,
     repos,
-    languages: computeLanguages(repos),
+    languages,
     loading,
-    error,
-    isFallback,
+    error: null,
+    isFallback: false,
     lastUpdated,
-    refresh: () => fetchData(true),
+    refresh: () => revalidate(),
   };
 }

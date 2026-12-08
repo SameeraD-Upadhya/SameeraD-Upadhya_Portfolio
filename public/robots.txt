@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sameerad-upadhya.vercel.app/sitemap.xml

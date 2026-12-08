@@ -39,7 +39,7 @@ export function Achievements() {
               transition={{ duration: 0.5 }}
               className="relative overflow-hidden rounded-2xl border border-[#EF505B]/40 bg-[#10141D] p-6 sm:p-8"
             >
-              <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#EF505B]/10 blur-[80px]" />
+              <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(239,80,91,0.12)_0%,transparent_70%)]" />
 
               <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">

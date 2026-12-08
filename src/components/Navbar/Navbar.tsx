@@ -16,10 +16,12 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
+const NAV_IDS = NAV_ITEMS.map((item) => item.id);
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const activeSection = useActiveSection(NAV_ITEMS.map((item) => item.id));
+  const activeSection = useActiveSection(NAV_IDS);
   const scrollProgress = useScrollProgress();
 
   useEffect(() => {
@@ -39,12 +41,18 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 right-0 left-0 z-50 transition-colors duration-300 ${
         scrolled
-          ? 'border-b border-[#242D3A]/80 bg-[#090B10]/85 backdrop-blur-md'
+          ? 'border-b border-[#242D3A]/80 bg-[#090B10]/95 md:bg-[#090B10]/85 md:backdrop-blur-md'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[110] focus:rounded-lg focus:bg-[#3B82F6] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#F3F5F8]"
+      >
+        Skip to content
+      </a>
       {/* Scroll progress indicator */}
       <div
         className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#3B82F6] to-[#EF505B] transition-all duration-75"

@@ -16,12 +16,12 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16 lg:pt-28"
+      className="relative flex min-h-dvh items-center overflow-hidden pt-24 pb-16 lg:pt-28"
     >
-      {/* Animated Background Grid & Ambient Spotlights */}
+      {/* Animated Background Grid & Ambient Radial Glows (no heavy CSS blur) */}
       <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-45" />
-      <div className="pointer-events-none absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full bg-[#3B82F6]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute right-0 bottom-0 h-[360px] w-[360px] rounded-full bg-[#EF505B]/8 blur-[120px]" />
+      <div className="pointer-events-none absolute -top-32 -left-32 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.12)_0%,transparent_70%)]" />
+      <div className="pointer-events-none absolute right-0 bottom-0 h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(239,80,91,0.1)_0%,transparent_70%)]" />
 
       {/* Vertical Side Indicator */}
       <div className="pointer-events-none absolute top-1/2 left-6 hidden -translate-y-1/2 flex-col items-center gap-4 xl:flex">
@@ -168,12 +168,24 @@ export function Hero() {
           <div className="group relative overflow-hidden rounded-2xl border border-[#242D3A] bg-[#10141D] shadow-2xl">
             <div className="aspect-[4/5] w-full overflow-hidden">
               {!imgError ? (
-                <img
-                  src={PROFILE.profileImage.src}
-                  alt={PROFILE.profileImage.alt}
-                  onError={() => setImgError(true)}
-                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                />
+                <picture>
+                  <source srcSet={PROFILE.profileImage.avifSrc} type="image/avif" />
+                  <source
+                    srcSet={PROFILE.profileImage.srcSet}
+                    sizes="(max-width: 640px) 90vw, 420px"
+                    type="image/webp"
+                  />
+                  <img
+                    src={PROFILE.profileImage.src}
+                    alt={PROFILE.profileImage.alt}
+                    width={800}
+                    height={1000}
+                    fetchPriority="high"
+                    decoding="async"
+                    onError={() => setImgError(true)}
+                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </picture>
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center bg-[#151B26] text-[#A0A9B7]">
                   <span className="font-display text-5xl font-bold tracking-widest text-[#F3F5F8]">
@@ -190,7 +202,7 @@ export function Hero() {
             <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[#242D3A]/80 bg-[#090B10]/85 px-4 py-3 backdrop-blur-md">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[#3B82F6]">
-                  B.E. CSE Undergraduate
+                  B.E. CSE • CGPA {PROFILE.education.cgpa}
                 </p>
                 <p className="text-xs text-[#A0A9B7]">MIT Mysore</p>
               </div>
