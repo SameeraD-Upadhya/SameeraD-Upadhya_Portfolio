@@ -28,3 +28,5 @@ Thumbs.db
 
 # generated at build time
 src/data/github-snapshot.generated.json
+
+.vercel
